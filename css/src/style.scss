@@ -142,7 +142,7 @@ button:focus-visible {
 // @import "node_modules/fullpage.js/dist/jquery.fullpage";
 // @import "layouts";
 .l-page {
-  background-image: inline('landscape.svg');
+  background-image: url('/images/svg/landscape.svg');
   background-position: center;
   background-repeat: no-repeat;
   background-size: cover;
@@ -221,6 +221,10 @@ button:focus-visible {
   @include breakpoint($m) {
     gap: 20px;
   }
+}
+
+.c-profile__picture {
+  display: contents;
 }
 
 .c-profile__headshot {
