@@ -13,14 +13,18 @@
 
   Header always unset X-Powered-By
 
-  # Assets aren't fingerprinted, so keep CSS/JS short-lived; HTML always revalidates
+  # HTML always revalidates. CSS/JS are referenced with ?v=<hash> (gulp styles_prod) and
+  # font files never change in place, so both are cached for a year.
   <FilesMatch "\.html$">
     Header set Cache-Control "no-cache"
   </FilesMatch>
-  <FilesMatch "\.(css|js|pdf)$">
+  <FilesMatch "\.(css|js|woff2)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "\.pdf$">
     Header set Cache-Control "public, max-age=86400"
   </FilesMatch>
-  <FilesMatch "\.(png|webp|svg|ico|woff2)$">
+  <FilesMatch "\.(png|webp|svg|ico)$">
     Header set Cache-Control "public, max-age=2592000"
   </FilesMatch>
 </IfModule>

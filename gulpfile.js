@@ -1,5 +1,7 @@
 //VARIABLES
-var gulp = require('gulp'),
+var fs = require('fs'),
+  crypto = require('crypto'),
+  gulp = require('gulp'),
   gp_sass = require('gulp-sass'),
   gp_sourcemaps = require('gulp-sourcemaps'),
   gp_postcss = require('gulp-postcss'),
@@ -74,8 +76,21 @@ gulp.task('styles_prod', function () {
     }).on('error', gp_sass.logError))
     // .pipe(gp_rucksack())
     .pipe(gp_postcss(processors))
-    .pipe(gulp.dest('css/dist'));
+    .pipe(gulp.dest('css/dist'))
+    .on('end', stampVersions);
 });
+
+//CACHE BUSTING - CSS/JS are cached for a year, so index.html references them by content hash
+function stampVersions() {
+  var html = fs.readFileSync('index.html', 'utf8');
+  ['css/dist/style.css', 'js/gtag.js'].forEach(function (file) {
+    var hash = crypto.createHash('md5').update(fs.readFileSync(file)).digest('hex').slice(0, 8);
+    html = html.replace(new RegExp('/' + file.replace(/\./g, '\\.') + '(\\?v=\\w+)?"'), '/' + file + '?v=' + hash + '"');
+  });
+  fs.writeFileSync('index.html', html);
+}
+
+gulp.task('version', stampVersions);
 
 //JS
 gulp.task('scripts', function () {
