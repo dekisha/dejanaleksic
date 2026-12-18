@@ -226,6 +226,11 @@ button:focus-visible {
 
 .c-profile__picture {
   display: contents;
+
+  // Otherwise the empty <source> becomes a flex item and picks up the gap
+  source {
+    display: none;
+  }
 }
 
 .c-profile__headshot {
